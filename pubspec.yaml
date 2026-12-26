@@ -35,6 +35,15 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.6.0
+  http: ^1.7.0
+  image_picker: ^1.2.4
+  camera: ^0.12.2
+  flutter_secure_storage: ^11.2.0
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  url_launcher: ^6.3.3
+  path: ^1.9.1
+  geolocator: ^14.2.0
 
 dev_dependencies:
   flutter_test:
@@ -52,6 +61,10 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # Aplikasi ini hanya untuk ponsel. Tanpa ini, plugin butuh Developer Mode di Windows.
+  config:
+    enable-linux-desktop: false
+    enable-windows-desktop: false
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
