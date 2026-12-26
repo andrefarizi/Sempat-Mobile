@@ -1,3 +1,5 @@
+import 'package:latlong2/latlong.dart' show LatLng;
+
 import '../models/bantuan.dart';
 import '../models/kategori_pangan.dart';
 import '../models/notifikasi.dart';
@@ -128,6 +130,15 @@ class SempatApi {
       _daftar(await client.get('/pesanan', {'jenis': bantuan ? 'bantuan' : 'pembelian'}), _pesanan);
 
   Future<Pesanan> pesanan(int id) async => _pesanan(await client.get('/pesanan/$id'));
+  /// Rute lewat jalan antara toko dan penerima.
+  Future<List<LatLng>> rutePesanan(int id) async {
+    final isi = await client.get('/pesanan/$id/rute') as Json;
+    return [
+      for (final t in isi['titik'] as List)
+        LatLng(((t as List)[0] as num).toDouble(), (t[1] as num).toDouble()),
+    ];
+  }
+
   Future<Pesanan> kirimPesanan(int id) async => _pesanan(await client.post('/pesanan/$id/kirim'));
   Future<Pesanan> selesaikanPesanan(int id) async => _pesanan(await client.post('/pesanan/$id/selesai'));
   Future<void> batalkanPesanan(int id) => client.post('/pesanan/$id/batalkan');

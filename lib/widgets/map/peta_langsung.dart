@@ -8,6 +8,10 @@ import '../../themes/app_text_styles.dart';
 /// Pusat Kota Medan, dipakai sebelum pengguna memilih lokasi.
 const pusatMedan = LatLng(3.5952, 98.6722);
 
+/// Kamera yang memperlihatkan semua [titik].
+CameraFit muatSemua(List<LatLng> titik, EdgeInsets padding) =>
+    CameraFit.bounds(bounds: LatLngBounds.fromPoints(titik), padding: padding, maxZoom: 17);
+
 /// Peta OpenStreetMap. Dengan dua [titik] atau lebih, peta menyesuaikan zoom agar semuanya terlihat.
 class PetaLangsung extends StatelessWidget {
   const PetaLangsung({
@@ -15,6 +19,7 @@ class PetaLangsung extends StatelessWidget {
     this.controller,
     required this.titik,
     this.penanda = const [],
+    this.rute,
     this.interaktif = true,
     this.onBerhenti,
     this.padding = const EdgeInsets.all(60),
@@ -26,6 +31,9 @@ class PetaLangsung extends StatelessWidget {
 
   /// Penanda untuk tiap [titik]; boleh kosong.
   final List<Widget> penanda;
+
+  /// Rute lewat jalan. Selama null, [titik] dihubungkan garis lurus putus-putus.
+  final List<LatLng>? rute;
   final bool interaktif;
 
   /// Dipanggil dengan titik tengah setelah peta selesai digeser.
@@ -43,7 +51,7 @@ class PetaLangsung extends StatelessWidget {
           maxZoom: 19,
           initialCameraFit: titik.toSet().length < 2
               ? null
-              : CameraFit.bounds(bounds: LatLngBounds.fromPoints(titik), padding: padding, maxZoom: 17),
+              : muatSemua(titik, padding),
           interactionOptions: InteractionOptions(
             flags: interaktif ? InteractiveFlag.all & ~InteractiveFlag.rotate : InteractiveFlag.none,
           ),
@@ -62,10 +70,10 @@ class PetaLangsung extends StatelessWidget {
           if (titik.length > 1)
             PolylineLayer(polylines: [
               Polyline(
-                points: titik,
+                points: rute ?? titik,
                 color: AppColors.secondary,
                 strokeWidth: 5,
-                pattern: StrokePattern.dashed(segments: const [14, 9]),
+                pattern: rute == null ? StrokePattern.dashed(segments: const [14, 9]) : const StrokePattern.solid(),
               ),
             ]),
           if (penanda.isNotEmpty)

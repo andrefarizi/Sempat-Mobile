@@ -23,6 +23,7 @@ import '../../widgets/map/map_widgets.dart';
 import '../../widgets/map/peta_langsung.dart';
 import '../../widgets/popup/app_popup.dart';
 import '../../services/sempat_api.dart';
+import '../../services/lokasi_service.dart';
 
 /// Isi panel bawah pada peta pemilihan alamat.
 enum PilihAlamatMode {
@@ -63,6 +64,7 @@ class _PilihAlamatScreenState extends State<PilihAlamatScreen> {
   late Alamat? _alamat = widget.awal;
   List<Alamat>? _hasil;
   bool _mencari = false;
+  bool _membacaGps = false;
   Timer? _tunda;
 
   @override
@@ -116,6 +118,20 @@ class _PilihAlamatScreenState extends State<PilihAlamatScreen> {
       _hasil = null;
     });
     _peta.move(_titik, 17);
+  }
+
+  Future<void> _pakaiGps() async {
+    setState(() => _membacaGps = true);
+    try {
+      final titik = await LokasiService.sekarang();
+      if (!mounted) return;
+      _peta.move(titik, 17);
+      _digeser(titik);
+    } on LokasiError catch (e) {
+      if (mounted) beriPesan(context, e.pesan);
+    } finally {
+      if (mounted) setState(() => _membacaGps = false);
+    }
   }
 
   Future<void> _konfirmasi() async {
@@ -173,7 +189,23 @@ class _PilihAlamatScreenState extends State<PilihAlamatScreen> {
                 onSubmitted: _cariAlamat,
               )),
           if (langsung) At(20, 183 + shift, w: 362, grow: 1, child: _keterangan()),
-          Positioned(left: 0, right: 0, bottom: 0, child: _panel(context)),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if (langsung)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 20, bottom: 16),
+                    child: _TombolGps(sibuk: _membacaGps, onTap: _pakaiGps),
+                  ),
+                _panel(context),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -252,4 +284,36 @@ class _PilihAlamatScreenState extends State<PilihAlamatScreen> {
             ),
           ),
       };
+}
+
+/// Tombol bulat untuk memindahkan pin ke lokasi ponsel.
+class _TombolGps extends StatelessWidget {
+  const _TombolGps({required this.sibuk, required this.onTap});
+
+  final bool sibuk;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: 'Pakai lokasi saya sekarang',
+        child: Material(
+          color: AppColors.background,
+          shape: const CircleBorder(side: BorderSide(color: AppColors.primary)),
+          elevation: 3,
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: sibuk ? null : onTap,
+            child: SizedBox.square(
+              dimension: 52,
+              child: sibuk
+                  ? const Padding(
+                      padding: EdgeInsets.all(15),
+                      child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.primary),
+                    )
+                  : const Icon(Icons.my_location, size: 26, color: AppColors.primaryDark),
+            ),
+          ),
+        ),
+      );
 }

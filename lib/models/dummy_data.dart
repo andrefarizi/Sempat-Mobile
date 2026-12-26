@@ -15,7 +15,7 @@ abstract final class DummyData {
     kategori: 'Roti & Kue',
     berat: '250g',
     harga: 'Rp 15.000',
-    penyalur: 'Zahran Backery',
+    penyalur: 'Zahran Bakery',
     jarak: '1.5',
   );
 
@@ -47,7 +47,7 @@ abstract final class DummyData {
       berat: '250g',
       harga: 'Rp 15.000',
       foto: 'roti_reagan',
-      penyalur: 'Zahran Backery',
+      penyalur: 'Zahran Bakery',
       jarak: '1.2',
     ),
     Pangan(
@@ -84,7 +84,7 @@ abstract final class DummyData {
       berat: '250g',
       harga: 'Rp 25.000',
       foto: 'sourdough',
-      penyalur: 'Zahran Backery',
+      penyalur: 'Zahran Bakery',
       jarak: '1.5',
     ),
     Pangan(
@@ -104,7 +104,7 @@ abstract final class DummyData {
     kategori: 'Roti & Kue',
     berat: '250g',
     harga: 'Rp 24.000',
-    penyalur: 'Zahran Backery',
+    penyalur: 'Zahran Bakery',
     status: StatusPangan.proses,
   );
   static const _pesananReagan = Pangan(
@@ -113,7 +113,7 @@ abstract final class DummyData {
     berat: '250g',
     harga: 'Rp 15.000',
     foto: 'roti_reagan',
-    penyalur: 'Zahran Backery',
+    penyalur: 'Zahran Bakery',
     status: StatusPangan.pengantaran,
   );
   static const pembelianProses = [_pesananRoti, _pesananReagan];
