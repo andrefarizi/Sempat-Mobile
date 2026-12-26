@@ -76,6 +76,19 @@ abstract final class SessionService {
     return true;
   }
 
+  /// True hanya saat aplikasi dibuka pertama kali, untuk menampilkan perkenalan.
+  static Future<bool> pertamaKali() async {
+    const kunci = 'sudah_perkenalan';
+    try {
+      if (await _simpanan.read(key: kunci) != null) return false;
+      await _simpanan.write(key: kunci, value: '1');
+      return true;
+    } on PlatformException {
+      // Tidak bisa diingat: langsung ke halaman masuk supaya perkenalan tidak muncul terus.
+      return false;
+    }
+  }
+
   static Future<void> hapus() async {
     api?.client.token = null;
     pengguna = null;

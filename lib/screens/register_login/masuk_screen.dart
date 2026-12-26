@@ -47,11 +47,15 @@ class _MasukScreenState extends State<MasukScreen> {
     if (berhasil && mounted) await context.push<void>(OtpMasukScreen(otp: otp));
   }
 
+  /// Saat menjadi halaman pertama (sudah pernah dibuka atau baru keluar akun), tidak ada halaman sebelumnya untuk dituju.
+  bool get _adaKembali => !(ModalRoute.of(context)?.isFirst ?? false);
+
   @override
   Widget build(BuildContext context) => SempatPage(
         title: 'Masuk',
         titleStyle: AppText.display(32),
-        titleOffset: const Offset(101, 56),
+        titleOffset: Offset(_adaKembali ? 101 : 20, 56),
+        showBack: _adaKembali,
         bottomSpace: 160,
         bottomBar: AuthFooter(
           label: 'Lanjutkan',

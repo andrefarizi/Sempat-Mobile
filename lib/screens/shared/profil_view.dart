@@ -94,7 +94,7 @@ class _ProfilViewState extends State<ProfilView> {
     if (!await confirmPopup(context, AccountPopups.keluarAkun)) return;
     await SessionService.keluar();
     if (context.mounted) {
-      await Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.onboarding, (_) => false);
+      await Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.masuk, (_) => false);
     }
   }
 

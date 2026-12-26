@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sempat/main.dart';
+import 'package:sempat/screens/onboarding/onboarding_screen.dart';
 import 'package:sempat/screens/pembeli/pembeli_main_screen.dart';
 import 'package:sempat/screens/penjual/jual_pangan/hasil_verifikasi_jual_screen.dart';
 import 'package:sempat/screens/penjual/penjual_main_screen.dart';
 import 'package:sempat/screens/penjual/verifikasi_loading_screen.dart';
+import 'package:sempat/screens/register_login/masuk_screen.dart';
 import 'package:sempat/widgets/common/design_scale.dart';
 import 'package:sempat/widgets/navigation/nav_bars.dart';
 
@@ -68,6 +71,30 @@ Future<void> _daftar(WidgetTester tester, String role, String submit) async {
 
 void main() {
   setUpAll(loadAppFonts);
+  setUp(() => FlutterSecureStorage.setMockInitialValues({}));
+
+  testWidgets('perkenalan hanya muncul sekali, sesudah itu langsung ke halaman masuk', (tester) async {
+    await _start(tester);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+    await _tap(tester, 'Masuk');
+    expect(find.bySemanticsLabel('Kembali'), findsOneWidget);
+
+    // Aplikasi ditutup lalu dibuka lagi.
+    await tester.pumpWidget(const SizedBox());
+    await _start(tester);
+    expect(find.byType(OnboardingScreen), findsNothing);
+    expect(find.byType(MasukScreen), findsOneWidget);
+    expect(find.bySemanticsLabel('Kembali'), findsNothing);
+  });
+
+  testWidgets('keluar akun kembali ke halaman masuk, bukan perkenalan', (tester) async {
+    await _daftar(tester, 'Pembeli', 'Buat Akun');
+    await _tap(tester, 'Profil');
+    await _tap(tester, 'Log Out');
+    await _tap(tester, 'Ya, Keluar');
+    expect(find.byType(MasukScreen), findsOneWidget);
+    expect(find.byType(OnboardingScreen), findsNothing);
+  });
 
   testWidgets('pembeli mendaftar lalu sampai di beranda pembeli', (tester) async {
     await _daftar(tester, 'Pembeli', 'Buat Akun');

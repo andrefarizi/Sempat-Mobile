@@ -17,9 +17,7 @@ void main() {
 
 /// Sesi ditolak server, misalnya setelah kata sandi diganti: kembali ke halaman masuk.
 void _sesiHabis() {
-  SempatApp.navigator.currentState
-    ?..pushNamedAndRemoveUntil(AppRoutes.onboarding, (_) => false)
-    ..pushNamed(AppRoutes.masuk);
+  SempatApp.navigator.currentState?.pushNamedAndRemoveUntil(AppRoutes.masuk, (_) => false);
 }
 
 class SempatApp extends StatelessWidget {

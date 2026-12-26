@@ -36,12 +36,17 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   /// Sesi dipulihkan selama animasi berjalan supaya tidak menambah waktu tunggu.
   Future<void> _mulai() async {
     final sesi = SessionService.pulihkan();
+    final pertamaKali = SessionService.pertamaKali();
     await _controller.forward().orCancel.catchError((_) {}, test: (e) => e is TickerCanceled);
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final masuk = await sesi;
+    final perkenalan = await pertamaKali;
     if (!mounted) return;
-    await Navigator.of(context)
-        .pushReplacementNamed(masuk ? AppRoutes.homeOf(SessionService.role) : AppRoutes.onboarding);
+    await Navigator.of(context).pushReplacementNamed(masuk
+        ? AppRoutes.homeOf(SessionService.role)
+        : perkenalan
+            ? AppRoutes.onboarding
+            : AppRoutes.masuk);
   }
 
   @override
