@@ -64,9 +64,7 @@ class DetailPanganScreen extends StatelessWidget {
                       textDy: 7,
                       avatar: AppAssets.avatarToko,
                       label: 'Nama Penyalur',
-                      name: pangan.penyalur.isEmpty || pangan.penyalur == 'Zahran Backery'
-                          ? 'Zahran Bakery'
-                          : pangan.penyalur,
+                      name: pangan.penyalur.isEmpty ? 'Zahran Bakery' : pangan.penyalur,
                       nameWidth: 280,
                     ),
                   ],

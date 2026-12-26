@@ -77,7 +77,7 @@ class _DetailTransaksiScreenState extends State<DetailTransaksiScreen> {
 
   @override
   Widget build(BuildContext context) => SempatPage(
-        title: ' Detail Transaski',
+        title: ' Detail Transaksi',
         titleStyle: AppText.bold(20),
         titleOffset: const Offset(99, 65),
         headerHeight: 200,
@@ -152,7 +152,7 @@ class _DetailTransaksiScreenState extends State<DetailTransaksiScreen> {
                 126,
               ),
               _payment(1, 55, Image.asset(AppAssets.qris, width: 40, height: 40), 'QRIS', 128),
-              _payment(2, 62, const SempatIcon(AppIcons.bank, size: 28), 'Transfrer Bank', 129),
+              _payment(2, 62, const SempatIcon(AppIcons.bank, size: 28), 'Transfer Bank', 129),
             ],
           ),
         ),
