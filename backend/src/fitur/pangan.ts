@@ -24,7 +24,7 @@ export type BarisPangan = {
   masa_tahan_hari: number;
   rekomendasi_harga: number;
   catatan: string;
-  sumber_verifikasi: 'aturan' | 'claude';
+  sumber_verifikasi: 'aturan' | 'ai';
   terbit_pada: Date | null;
   kedaluwarsa_pada: Date;
   penjual?: string;

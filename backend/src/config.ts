@@ -7,7 +7,8 @@ const skema = z.object({
   DATABASE_URL: z.string().min(1),
   FOLDER_UNGGAHAN: z.string().default('unggahan'),
   OTP_PENGIRIM: z.enum(['log']).default('log'),
-  VERIFIKASI: z.enum(['aturan', 'claude']).default('aturan'),
+  VERIFIKASI: z.enum(['aturan', 'gemini']).default('aturan'),
+  GEMINI_API_KEY: z.string().default(''),
   BANTUAN_OTOMATIS: z.stringbool().default(false),
   BANTUAN_JEDA_JAM: z.coerce.number().min(0).default(24),
   NOMINATIM_URL: z.url().default('https://nominatim.openstreetmap.org'),
@@ -17,6 +18,8 @@ const skema = z.object({
 
 export const config = skema.parse(process.env);
 export const produksi = config.NODE_ENV === 'production';
+
+if (config.VERIFIKASI === 'gemini' && !config.GEMINI_API_KEY) throw new Error('VERIFIKASI=gemini butuh GEMINI_API_KEY di .env.');
 
 // Pengirim "log" membocorkan kode OTP ke aplikasi, jadi tidak boleh dipakai di produksi.
 if (produksi && config.OTP_PENGIRIM === 'log') {

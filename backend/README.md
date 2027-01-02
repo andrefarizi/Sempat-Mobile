@@ -40,8 +40,11 @@ npm run dev
 ## Cek pangan dengan AI
 
 Bawaannya `VERIFIKASI=aturan`: perkiraan dari kategori dan berat, foto tidak diperiksa.
-Untuk memeriksa foto dengan Claude, isi `VERIFIKASI=claude` di `.env`, lalu:
+Untuk memeriksa foto dengan Gemini:
 
-```
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-```
+1. Buat kunci di https://aistudio.google.com/api-keys
+2. Di `.env`, isi `GEMINI_API_KEY` dan ubah menjadi `VERIFIKASI=gemini`
+3. Jalankan ulang server
+
+Kuota gratis cukup untuk uji coba, tapi foto yang dikirim boleh dipakai Google untuk memperbaiki produknya
+dan bisa dilihat peninjau manusia. Untuk pengguna sungguhan, pakai kunci dengan penagihan aktif.

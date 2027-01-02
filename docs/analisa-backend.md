@@ -41,7 +41,7 @@ Isi dokumen: apa yang kurang sebelum ada backend, alur yang dibangun, dan apa ya
 | Bagian | Keadaan sekarang | Yang diperlukan |
 |---|---|---|
 | OTP | Kode tampil di layar dan terminal, khusus uji | Akun penyedia SMS/WhatsApp. Server menolak jalan di mode produksi tanpa ini |
-| Cek pangan AI | Perkiraan dari kategori dan berat, **foto tidak diperiksa** | Kunci API Claude, lalu `VERIFIKASI=claude`. Kodenya ada, belum diuji langsung |
+| Cek pangan AI | Perkiraan dari kategori dan berat, **foto tidak diperiksa** | Kunci API Gemini, lalu `VERIFIKASI=gemini`. Kodenya ada, belum diuji langsung |
 | QRIS dan transfer | Hanya dicatat, dibayar langsung ke penjual | Akun payment gateway |
 | Gosend dan Grab Express | Ongkir tetap Rp 9.000, tidak ada driver sungguhan | Kerja sama/API kurir |
 | Bukti bantuan | Disetujui otomatis di laptop (`BANTUAN_OTOMATIS=true`) | Petugas pemeriksa, lewat `npm run bantuan` atau halaman admin |

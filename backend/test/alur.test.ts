@@ -255,6 +255,42 @@ test('rute jalan: arah sesuai pengiriman, diingat, dan tertutup setelah selesai'
   }
 });
 
+test('cek pangan dengan Gemini', async () => {
+  const fetchAsli = globalThis.fetch, { VERIFIKASI, GEMINI_API_KEY } = config;
+  let kiriman: any, balasan: () => Response;
+  Object.assign(config, { VERIFIKASI: 'gemini', GEMINI_API_KEY: 'kunci-uji' });
+  globalThis.fetch = async (_, init) => {
+    kiriman = { kunci: new Headers(init!.headers).get('x-goog-api-key'), ...JSON.parse(init!.body as string) };
+    return balasan();
+  };
+  const jawab = (nilai: object, status = 'completed') => () =>
+    Response.json({ status, steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text: JSON.stringify(nilai) }] }] });
+  const jamuran = { layak: false, masa_tahan_hari: 0, rekomendasi_harga: 0, catatan: 'Ada jamur.' };
+  const isi = async (akun: Akun) => ({ tujuan: 'jual', nama: 'Roti', kategori: 'roti_kue', beratGram: 250, foto: (await unggah(akun, 'pangan')).isi.foto });
+  try {
+    const j = await daftar('penjual', 'Gemini');
+    balasan = jawab({ layak: true, masa_tahan_hari: 0, rekomendasi_harga: 12_000, catatan: 'Tampak segar.' });
+    const segar = await buatPangan(j, 'jual');
+    assert.deepEqual([segar.layak, segar.masaTahanHari, segar.rekomendasiHarga, segar.catatan, segar.sumberVerifikasi], [true, 1, 12_000, 'Tampak segar.', 'ai']);
+    assert.deepEqual([kiriman.kunci, kiriman.store, kiriman.input[0]], ['kunci-uji', false, { type: 'image', data: JPG.toString('base64'), mime_type: 'image/jpeg' }]);
+    assert.deepEqual(Object.keys(kiriman.response_format.schema).sort(), ['additionalProperties', 'properties', 'required', 'type']);
+
+    balasan = jawab(jamuran);
+    const jelek = await buatPangan(j, 'jual');
+    assert.equal(jelek.layak, false);
+    await harus(422, 'POST', `/pangan/${jelek.id}/terbitkan`, j, { harga: 10_000 });
+
+    // Jawaban yang gagal atau tidak lengkap tidak boleh dianggap layak.
+    for (const b of [() => new Response('kuota habis', { status: 429 }), jawab(jamuran, 'incomplete'), jawab({ layak: true })]) {
+      balasan = b;
+      await harus(503, 'POST', '/pangan', j, await isi(j));
+    }
+  } finally {
+    globalThis.fetch = fetchAsli;
+    Object.assign(config, { VERIFIKASI, GEMINI_API_KEY });
+  }
+});
+
 test('rute jalan gangguan memberi 503', async () => {
   const asli = config.OSRM_URL;
   config.OSRM_URL = 'http://localhost:1';

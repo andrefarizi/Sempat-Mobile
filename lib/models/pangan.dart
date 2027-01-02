@@ -50,7 +50,7 @@ class Pangan {
       layak: j['layak'] as bool,
       rekomendasiHarga: j['rekomendasiHarga'] as int,
       catatan: j['catatan'] as String? ?? '',
-      diperiksaAi: j['sumberVerifikasi'] == 'claude',
+      diperiksaAi: j['sumberVerifikasi'] == 'ai',
     );
   }
 
